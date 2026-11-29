@@ -35,6 +35,7 @@
                 <nav class="hidden items-center gap-8 lg:flex xl:gap-10" aria-label="メインナビゲーション">
                     <a href="{{ route('works') }}" @class(['nav-link', 'is-active' => request()->routeIs('works')]) data-section="works">制作実績</a>
                     <a href="{{ route('services') }}" @class(['nav-link', 'is-active' => request()->routeIs('services')]) data-section="services">サービス</a>
+                    <a href="{{ route('blog.index') }}" @class(['nav-link', 'is-active' => request()->routeIs('blog.*')]) data-section="blog">ブログ</a>
                     <a href="{{ route('faq') }}" @class(['nav-link', 'is-active' => request()->routeIs('faq')]) data-section="faq">よくある質問</a>
                     <div class="header-cta ml-2">
                         <p class="header-cta-note">Web制作のプロに相談したい！</p>
@@ -68,6 +69,7 @@
                     @endunless
                     <a href="{{ route('works') }}" class="mobile-nav-link">制作実績</a>
                     <a href="{{ route('services') }}" class="mobile-nav-link">サービス</a>
+                    <a href="{{ route('blog.index') }}" class="mobile-nav-link">ブログ</a>
                     <a href="{{ route('faq') }}" class="mobile-nav-link">よくある質問</a>
                     <a href="{{ route('contact') }}" class="mobile-nav-link font-medium text-arcone-green-dark">無料相談する</a>
                 </nav>

@@ -9,8 +9,8 @@
 @section('structured-data')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@@context": "https://schema.org",
+    "@@type": "WebSite",
     "name": "ARC ONE（アークワン）",
     "alternateName": ["ARCONE", "アークワン", "ARC ONE"],
     "url": "https://arcone-web.jp/",
@@ -20,15 +20,15 @@
 </script>
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "Organization",
+    "@@context": "https://schema.org",
+    "@@type": "Organization",
     "name": "ARC ONE",
     "alternateName": ["ARCONE", "アークワン"],
     "url": "https://arcone-web.jp/",
     "logo": "https://arcone-web.jp/images/logo-arc-one.png",
     "description": "中小企業の価値を伝える、本物のホームページ制作。",
     "contactPoint": {
-        "@type": "ContactPoint",
+        "@@type": "ContactPoint",
         "contactType": "customer service",
         "url": "https://arcone-web.jp/contact",
         "availableLanguage": "Japanese"
@@ -38,8 +38,8 @@
 </script>
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@@context": "https://schema.org",
+    "@@type": "ProfessionalService",
     "name": "ARC ONE（アークワン）",
     "alternateName": ["ARCONE", "アークワン"],
     "url": "https://arcone-web.jp/",
@@ -49,7 +49,7 @@
     "priceRange": "¥100,000〜",
     "serviceType": ["ホームページ制作", "LP制作", "Webサイト制作", "ロゴ制作", "名刺制作"],
     "areaServed": {
-        "@type": "Country",
+        "@@type": "Country",
         "name": "Japan"
     }
 }

@@ -9,7 +9,7 @@
         <div class="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-10">
             <div class="reveal flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center" data-reveal>
                 <div>
-                    <p class="section-label">Blog Admin</p>
+                    <p class="section-label">ブログ管理</p>
                     <h1 class="section-title mt-5">ブログ記事管理</h1>
                 </div>
                 <a href="{{ route('blog.admin.create') }}" class="btn-primary">新規記事を作成</a>

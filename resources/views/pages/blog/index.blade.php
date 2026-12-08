@@ -10,7 +10,7 @@
     <section class="py-20 sm:py-28 lg:py-36">
         <div class="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-10">
             <div class="reveal text-center" data-reveal>
-                <p class="section-label">Blog</p>
+                <p class="section-label">ブログ</p>
                 <h1 class="section-title mt-6">SEO・Web制作ブログ</h1>
                 <p class="mx-auto mt-6 max-w-2xl text-sm leading-8 text-arcone-ink-soft sm:text-base">
                     ホームページ制作やSEO対策、公開後の運用改善に役立つ情報を発信しています。

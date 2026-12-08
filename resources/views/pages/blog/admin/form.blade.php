@@ -8,10 +8,10 @@
     <section class="py-20 sm:py-28 lg:py-36">
         <div class="mx-auto max-w-[980px] px-5 sm:px-6 lg:px-10">
             <div class="reveal" data-reveal>
-                <p class="section-label">Blog Admin</p>
+                <p class="section-label">ブログ管理</p>
                 <h1 class="section-title mt-5">{{ $post->exists ? 'ブログ記事編集' : 'ブログ記事作成' }}</h1>
                 <p class="mt-4 text-sm text-arcone-muted">
-                    SEO向けに、タイトル・スラッグ・meta description を設定して公開できます。
+                    SEO向けに、タイトル・URLスラッグ・検索結果用の説明文を設定して公開できます。
                 </p>
             </div>
 
@@ -52,7 +52,7 @@
                 </div>
 
                 <div>
-                    <label for="meta_description" class="text-sm font-semibold text-arcone-ink">SEO説明文（160文字以内）</label>
+                    <label for="meta_description" class="text-sm font-semibold text-arcone-ink">検索結果用の説明文（160文字以内）</label>
                     <input id="meta_description" name="meta_description" type="text" value="{{ old('meta_description', $post->meta_description) }}" class="mt-2 w-full rounded-xl border border-arcone-line px-4 py-3 text-sm" maxlength="160">
                     @error('meta_description')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
                 </div>

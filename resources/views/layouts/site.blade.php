@@ -88,7 +88,7 @@
                 @endunless
                 <div class="flex flex-col items-center gap-3 sm:items-end">
                     <a href="{{ route('privacy') }}" class="text-[11px] font-medium tracking-[0.08em] text-arcone-ink underline decoration-arcone-line underline-offset-4 hover:text-arcone-blue">プライバシーポリシー</a>
-                    <p class="text-[10px] tracking-[0.15em] text-arcone-muted">&copy; {{ date('Y') }} ARC ONE. All rights reserved.</p>
+                    <p class="text-[10px] tracking-[0.15em] text-arcone-muted">&copy; {{ date('Y') }} ARC ONE（アークワン）</p>
                 </div>
             </div>
         </footer>

@@ -39,8 +39,9 @@
                             <span class="contact-trust-badge">営業電話なし</span>
                             <span class="contact-trust-badge">強引な勧誘なし</span>
                         </div>
-                        <div class="contact-page-art" aria-hidden="true">
-                            <canvas data-arc-art></canvas>
+                        <div class="contact-page-art scene" aria-hidden="true" data-hero data-hero-secondary data-hero-logo="{{ asset('images/logo-arc-one-transparent.png') }}">
+                            <canvas class="scene-canvas"></canvas>
+                            <div class="contact-page-stage" data-hero-stage></div>
                         </div>
                     </div>
 

@@ -879,7 +879,8 @@
     <div class="services-page">
         @if ($showImportance)
         {{-- ① ホームページの重要性 --}}
-        <section class="page-intro" aria-labelledby="services-importance-title">
+        <section class="page-intro scene" aria-labelledby="services-importance-title" data-hero data-hero-secondary data-hero-logo="{{ asset('images/logo-arc-one-transparent.png') }}">
+            <canvas class="scene-canvas" aria-hidden="true"></canvas>
             <div class="page-intro-inner">
                 <div class="page-intro-copy">
                     <p class="section-label">Services</p>
@@ -887,9 +888,7 @@
                         ホームページは、<br>会社の“顔”です。
                     </{{ $titleTag }}>
                 </div>
-                <div class="page-intro-art" aria-hidden="true">
-                    <canvas data-arc-art></canvas>
-                </div>
+                <div class="page-intro-art" data-hero-stage aria-hidden="true"></div>
             </div>
         </section>
         <section class="py-24 sm:py-32 lg:py-40">
@@ -1172,37 +1171,6 @@
         </section>
 
         @if ($showCta)
-        {{-- ⑤ CTA --}}
-        <section class="py-20 sm:py-28 lg:py-36" aria-labelledby="services-cta-title">
-            <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
-                <div class="contact-panel reveal" data-reveal>
-                    <div class="contact-panel-copy">
-                        <p class="contact-panel-kicker">Contact</p>
-                        <h2 id="services-cta-title" class="contact-panel-title">
-                            まずはお気軽に<br class="sm:hidden">ご相談ください
-                        </h2>
-                        <p class="contact-panel-lead">
-                            現状の課題やご希望を伺いながら、最適なご提案をいたします。無料相談から始められます。
-                        </p>
-                        <ul class="contact-panel-meta">
-                            <li>相談無料</li>
-                            <li>オンライン可</li>
-                            <li>無理な営業はしません</li>
-                        </ul>
-                    </div>
-                    <div class="contact-panel-action">
-                        <a href="{{ route('contact') }}" class="btn-primary btn-on-panel">
-                            無料相談する
-                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-                            </svg>
-                        </a>
-                        <a href="{{ route('works') }}" class="btn-outline btn-ghost-panel">
-                            制作実績を見る
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+            @include('partials.site-contact', ['servicesContact' => true])
         @endif
     </div>

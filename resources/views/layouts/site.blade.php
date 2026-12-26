@@ -83,27 +83,7 @@
         </main>
 
         @unless (request()->routeIs('contact', 'services', 'blog.admin.*'))
-            <section class="site-contact" aria-labelledby="site-contact-title">
-                <div class="site-contact-inner reveal" data-reveal="up">
-                    <div class="site-contact-copy">
-                        <p class="section-label">Let's talk</p>
-                        <h2 id="site-contact-title">まずはお気軽に<br>ご相談ください</h2>
-                        <p class="site-contact-lead">現状の課題やご希望を伺いながら、最適なご提案をいたします。無料相談から始められます。</p>
-                    </div>
-                    <div class="site-contact-art" aria-hidden="true">
-                        <canvas data-arc-art></canvas>
-                    </div>
-                    <a href="{{ route('contact') }}" class="site-contact-link">
-                        <span>
-                            <span class="site-contact-link-title" lang="en">CONTACT</span>
-                            <span class="site-contact-link-subtitle">制作のご相談</span>
-                        </span>
-                        <span class="site-contact-link-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6h12v12"/></svg>
-                        </span>
-                    </a>
-                </div>
-            </section>
+            @include('partials.site-contact')
         @endunless
 
         <footer class="border-t border-arcone-line bg-white py-12">

@@ -650,7 +650,24 @@ function createScene(gl, compact, logo) {
 }
 
 export function initHero() {
-    const hero = document.querySelector('[data-hero]');
+    document.querySelectorAll('[data-hero]').forEach((hero) => {
+        if (!hero.hasAttribute('data-hero-secondary')) {
+            initHeroScene(hero);
+
+            return;
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                observer.disconnect();
+                initHeroScene(hero);
+            }
+        }, { rootMargin: '200px' });
+        observer.observe(hero);
+    });
+}
+
+function initHeroScene(hero) {
     const canvas = hero?.querySelector('canvas');
 
     if (!canvas) {
@@ -698,7 +715,7 @@ export function initHero() {
     }
 
     let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    let time = 0;
+    let time = hero.hasAttribute('data-hero-secondary') ? INTRO_SECONDS : 0;
     let previous = 0;
     let frame = 0;
     let visible = true;

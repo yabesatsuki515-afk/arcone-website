@@ -1,7 +1,6 @@
 import { initHero } from './hero.js';
 import { initIntro } from './intro.js';
 import { initWave } from './wave.js';
-import { initArcArt } from './arc-art.js';
 
 function initScrollReveal() {
     if (document.querySelector('.unified-site')) {
@@ -187,7 +186,6 @@ function initSmoothAnchorScroll() {
 document.addEventListener('DOMContentLoaded', () => {
     initWave();
     initHero();
-    initArcArt();
 
     initIntro(() => {
         initScrollReveal();

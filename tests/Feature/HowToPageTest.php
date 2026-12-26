@@ -1,9 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
 it('removes the howto page and sends old urls home', function () {
     $this->get('/howto')->assertRedirect('/');
     $this->get('/about')->assertRedirect('/');

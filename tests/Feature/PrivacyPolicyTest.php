@@ -1,9 +1,5 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
 it('displays the privacy policy page', function () {
     $this->get(route('privacy'))
         ->assertOk()

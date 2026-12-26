@@ -13,7 +13,7 @@
 
     <canvas id="bg-wave" class="bg-wave" aria-hidden="true"></canvas>
 
-    <div id="site-content" @class(['ah-site' => request()->routeIs('home')])>
+    <div id="site-content">
         <a href="#main" class="skip-link">メインコンテンツへスキップ</a>
 
         <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50 transition-all duration-700">

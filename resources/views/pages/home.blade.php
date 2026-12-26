@@ -463,8 +463,6 @@
         </div>
     </section>
 
-    @include('partials.services-content', ['titleTag' => 'h2', 'showImportance' => false, 'showCta' => false, 'showOffers' => false])
-
     {{-- Works (制作実績) --}}
     @php
         $homeWorks = [
@@ -566,6 +564,8 @@
             document.querySelectorAll('.device-screen[data-scroll-start]').forEach(applyScrollStart);
         })();
     </script>
+
+    @include('partials.services-content', ['titleTag' => 'h2', 'showImportance' => false, 'showCta' => false, 'showOffers' => false])
 
     {{-- FAQ --}}
     <section class="py-14 sm:py-28 lg:py-40" aria-label="よくある質問">

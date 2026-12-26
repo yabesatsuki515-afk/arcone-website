@@ -9,6 +9,6 @@
     font-weight: 700;
 }
 
-#site-content.site-typography :is(h1, h2, h1 *, h2 *):not(.fv, .fv *) {
+#site-content.site-typography.site-typography :is(h1, h2, h1 *, h2 *):not(.fv, .fv *) {
     font-weight: 900;
 }

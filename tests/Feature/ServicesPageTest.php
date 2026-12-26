@@ -1,5 +1,9 @@
 <?php
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
 it('displays the renewed services page sections', function () {
     $this->get(route('services'))
         ->assertOk()

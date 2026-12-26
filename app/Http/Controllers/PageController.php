@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogPost;
 use App\Support\Faqs;
 use Illuminate\View\View;
 
@@ -11,6 +12,12 @@ class PageController extends Controller
     {
         return view('pages.home', [
             'faqs' => Faqs::preview(),
+            'latestPosts' => BlogPost::query()
+                ->published()
+                ->orderByDesc('published_at')
+                ->orderByDesc('id')
+                ->limit(3)
+                ->get(),
         ]);
     }
 

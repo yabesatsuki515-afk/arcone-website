@@ -47,3 +47,18 @@ it('returns 404 for unpublished blog post detail', function (): void {
     $this->get(route('blog.show', $post))
         ->assertNotFound();
 });
+
+it('shows only published blog posts on the homepage', function (): void {
+    $published = BlogPost::factory()->create([
+        'title' => 'トップページに掲載する公開記事',
+    ]);
+    $draft = BlogPost::factory()->draft()->create([
+        'title' => 'トップページに掲載しない下書き記事',
+    ]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee($published->title)
+        ->assertSee(route('blog.show', $published), false)
+        ->assertDontSee($draft->title);
+});

@@ -182,47 +182,73 @@
         .fv-actions {
             flex: none;
             display: flex;
-            justify-content: center;
-            padding: 0 20px calc(64px + env(safe-area-inset-bottom, 0px));
+            padding: 0 var(--fv-pad) calc(clamp(64px, 8.5svh, 88px) + env(safe-area-inset-bottom, 0px));
             pointer-events: none;
         }
 
         .fv-cta {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 14px;
-            min-width: min(280px, 100%);
-            min-height: 56px;
-            padding: 14px 36px;
-            border-radius: 9999px;
-            background: #0b1d3d;
-            color: #fff;
-            font-size: 18px;
-            font-weight: 700;
-            line-height: 1.4;
-            letter-spacing: .02em;
+            justify-content: space-between;
+            gap: 16px;
+            width: 100%;
+            padding: 8px 0 12px;
+            border-bottom: 1px solid #07142d;
+            color: #07142d;
+            text-decoration: none;
             pointer-events: auto;
             cursor: pointer;
-            transition: background-color .2s, transform .2s, box-shadow .2s;
+            transition: color .2s, border-color .2s;
+        }
+
+        .fv-cta-title {
+            display: block;
+            font-size: clamp(16px, 4.3vw, 20px);
+            font-weight: 500;
+            line-height: 1.3;
+            letter-spacing: .12em;
+        }
+
+        .fv-cta-subtitle {
+            display: block;
+            margin-top: 3px;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: .04em;
+        }
+
+        .fv-cta-icon {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 36px;
+            height: 36px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            transition: background-color .2s, color .2s;
         }
 
         .fv-cta svg {
-            width: 20px;
-            height: 20px;
-            flex: none;
+            width: 18px;
+            height: 18px;
             transition: transform .2s;
         }
 
-        .fv-cta:hover {
-            background: #163b70;
+        .fv-cta:hover,
+        .fv-cta:focus-visible {
+            color: #0072ce;
+            border-color: #0072ce;
+        }
+
+        .fv-cta:hover .fv-cta-icon,
+        .fv-cta:focus-visible .fv-cta-icon {
+            background: #0072ce;
             color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(11, 29, 61, .18);
         }
 
         .fv-cta:hover svg {
-            transform: translateX(3px);
+            transform: translate(2px, -2px);
         }
 
         .fv-toggle {
@@ -315,8 +341,20 @@
             .fv-actions {
                 grid-column: 1;
                 grid-row: 3;
-                justify-content: flex-start;
-                padding: 40px 0 0 var(--fv-pad);
+                padding: 40px 48px 0 var(--fv-pad);
+            }
+
+            .fv-cta-title {
+                font-size: 20px;
+            }
+
+            .fv-cta-subtitle {
+                font-size: 13px;
+            }
+
+            .fv-cta-icon {
+                width: 42px;
+                height: 42px;
             }
 
             .fv-toggle {
@@ -339,10 +377,6 @@
                 padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
             }
 
-            .fv-cta {
-                min-height: 50px;
-                padding-block: 10px;
-            }
         }
 
         @media (max-height: 620px) and (orientation: portrait) {
@@ -408,8 +442,7 @@
             .fv-actions {
                 grid-column: 1;
                 grid-row: 3;
-                justify-content: flex-start;
-                padding: 16px 0 16px 28px;
+                padding: 16px 20px 16px 28px;
             }
 
             .fv-toggle {
@@ -418,11 +451,6 @@
                 bottom: 4px;
             }
 
-            .fv-cta {
-                min-width: 0;
-                padding-inline: 24px;
-                font-size: 15px;
-            }
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -477,8 +505,13 @@
         <div class="fv-stage" data-hero-stage aria-hidden="true"></div>
         <div class="fv-actions">
             <a href="{{ route('contact') }}" class="fv-cta">
-                無料相談はこちら
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                <span>
+                    <span class="fv-cta-title" lang="en">CONTACT</span>
+                    <span class="fv-cta-subtitle">制作のご相談</span>
+                </span>
+                <span class="fv-cta-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6h12v12"/></svg>
+                </span>
             </a>
         </div>
         <button type="button" class="fv-toggle" data-hero-toggle aria-label="アニメーションを停止">

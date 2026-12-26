@@ -36,11 +36,7 @@ it('displays the renewed services page sections', function () {
 });
 
 it('embeds services strengths on the homepage', function () {
-    $response = $this->get(route('home'));
-
-    $this->assertSame(1, substr_count($response->getContent(), 'id="site-contact-title"'));
-
-    $response
+    $this->get(route('home'))
         ->assertOk()
         ->assertDontSee('サイト制作を検討している目的に合う')
         ->assertDontSee('会社の“顔”です。', false)
@@ -48,6 +44,6 @@ it('embeds services strengths on the homepage', function () {
         ->assertDontSee('ご提供サービス')
         ->assertSee('選ぶのは、作り方ではなく付き合い方です。')
         ->assertSee('公開後も')
-        ->assertSee('まずはお気軽に')
+        ->assertDontSee('まずはお気軽に')
         ->assertSee('制作実績');
 });

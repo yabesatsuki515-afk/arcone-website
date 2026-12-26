@@ -30,14 +30,13 @@
 @endsection
 
 @section('main')
-    <section class="reading-page py-20 sm:py-28 lg:py-36">
+    <section class="py-20 sm:py-28 lg:py-36">
         <article class="mx-auto max-w-[860px] px-5 sm:px-6 lg:px-0">
             <a href="{{ route('blog.index') }}" class="reveal text-xs tracking-[0.12em] text-arcone-blue hover:text-arcone-green" data-reveal>
                 ← ブログ一覧へ戻る
             </a>
 
-            <header class="article-header reveal mt-8" data-reveal>
-                <p class="section-label">Blog</p>
+            <header class="reveal mt-8" data-reveal>
                 <p class="text-xs tracking-[0.12em] text-arcone-muted">
                     公開日: {{ optional($post->published_at)->format('Y.m.d') }}
                 </p>

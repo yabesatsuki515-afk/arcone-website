@@ -61,14 +61,19 @@
         }
     </style>
 
-    <x-page-intro label="Works" heading="h2">
-        <x-slot:title>制作実績</x-slot:title>
-        <x-slot:lead>戦略設計からデザイン・実装まで。PCとスマホ、両方の体験を丁寧に設計しています。</x-slot:lead>
-    </x-page-intro>
-
     <section class="py-20 sm:py-28 lg:py-40">
         <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
-            <div class="space-y-20 lg:space-y-32">
+            <div class="reveal flex flex-col justify-between gap-8 lg:flex-row lg:items-end" data-reveal>
+                <div>
+                    <p class="section-label">Works</p>
+                    <h2 class="section-title mt-6">制作実績</h2>
+                </div>
+                <p class="max-w-sm text-[0.95rem] font-medium leading-[1.9] text-arcone-ink">
+                    戦略設計からデザイン・実装まで。PCとスマホ、両方の体験を丁寧に設計しています。
+                </p>
+            </div>
+
+            <div class="mt-20 space-y-28 lg:mt-28 lg:space-y-36">
                 @foreach ($works as $work)
                     <x-work-case
                         :client="$work['client']"

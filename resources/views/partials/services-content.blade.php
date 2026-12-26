@@ -408,7 +408,7 @@
 
         .services-page .str-num {
             margin: 0;
-            font-family: var(--font-sans);
+            font-family: var(--font-serif);
             font-size: 1.35rem;
             font-weight: 700;
             line-height: 1.4;
@@ -879,21 +879,16 @@
     <div class="services-page">
         @if ($showImportance)
         {{-- ① ホームページの重要性 --}}
-        <section class="page-intro scene" aria-labelledby="services-importance-title" data-hero data-hero-secondary data-hero-logo="{{ asset('images/logo-arc-one-transparent.png') }}">
-            <canvas class="scene-canvas" aria-hidden="true"></canvas>
-            <div class="page-intro-inner">
-                <div class="page-intro-copy">
-                    <p class="section-label">Services</p>
-                    <{{ $titleTag }} id="services-importance-title" class="page-intro-title">
-                        ホームページは、<br>会社の“顔”です。
+        <section class="py-24 sm:py-32 lg:py-40" aria-labelledby="services-importance-title">
+            <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+                <div class="reveal mx-auto max-w-3xl text-center" data-reveal>
+                    <p class="section-label">Why Website</p>
+                    <{{ $titleTag }} id="services-importance-title" class="section-title mt-8 text-[1.75rem] sm:text-3xl lg:text-[2.85rem] lg:leading-[1.45]">
+                        ホームページは、<br class="sm:hidden">会社の“顔”です。
                     </{{ $titleTag }}>
                 </div>
-                <div class="page-intro-art" data-hero-stage aria-hidden="true"></div>
-            </div>
-        </section>
-        <section class="py-24 sm:py-32 lg:py-40">
-            <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
-                <div class="svc-importance-copy reveal max-w-3xl space-y-8 sm:space-y-10" data-reveal>
+
+                <div class="svc-importance-copy reveal mx-auto mt-14 max-w-2xl space-y-8 text-center sm:mt-16 sm:space-y-10" data-reveal>
                     <p class="text-base leading-[2.05] sm:text-lg sm:leading-[2.15]">
                         今の時代、多くのお客様は問い合わせ前に<br class="hidden sm:inline">
                         必ずホームページを確認します。
@@ -921,7 +916,6 @@
             <div class="mx-auto max-w-[1100px] px-6 lg:px-12">
                 <div class="why-hero reveal" data-reveal="scale">
                     <div class="why-hero-copy">
-                        <p class="section-label">About ARC ONE</p>
                         <h2 id="services-strength-title">
                             ARC ONEだから実現できる<br>
                             ホームページ制作
@@ -1123,7 +1117,6 @@
             <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
                 <div class="sup-layout">
                     <div class="reveal" data-reveal>
-                        <p class="section-label">Support</p>
                         <h2 id="services-support-title" class="section-title">
                             公開後も<br>しっかりサポート
                         </h2>
@@ -1171,6 +1164,37 @@
         </section>
 
         @if ($showCta)
-            @include('partials.site-contact', ['servicesContact' => true])
+        {{-- ⑤ CTA --}}
+        <section class="py-20 sm:py-28 lg:py-36" aria-labelledby="services-cta-title">
+            <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+                <div class="contact-panel reveal" data-reveal>
+                    <div class="contact-panel-copy">
+                        <p class="contact-panel-kicker">Contact</p>
+                        <h2 id="services-cta-title" class="contact-panel-title">
+                            まずはお気軽に<br class="sm:hidden">ご相談ください
+                        </h2>
+                        <p class="contact-panel-lead">
+                            現状の課題やご希望を伺いながら、最適なご提案をいたします。無料相談から始められます。
+                        </p>
+                        <ul class="contact-panel-meta">
+                            <li>相談無料</li>
+                            <li>オンライン可</li>
+                            <li>無理な営業はしません</li>
+                        </ul>
+                    </div>
+                    <div class="contact-panel-action">
+                        <a href="{{ route('contact') }}" class="btn-primary btn-on-panel">
+                            無料相談する
+                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                        <a href="{{ route('works') }}" class="btn-outline btn-ghost-panel">
+                            制作実績を見る
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
         @endif
     </div>

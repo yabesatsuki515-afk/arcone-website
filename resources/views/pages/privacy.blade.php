@@ -7,9 +7,8 @@
 @section('canonical', route('privacy'))
 
 @section('main')
-    <section class="reading-page py-20 sm:py-28 lg:py-40">
+    <section class="py-20 sm:py-28 lg:py-40">
         <article class="legal-doc reveal mx-auto max-w-[760px] px-5 sm:px-6 lg:px-0" data-reveal>
-            <p class="section-label">Privacy Policy</p>
             <h1>プライバシーポリシー</h1>
             <p class="legal-lead">
                 ARC ONE（以下「当方」といいます。）は、当方が提供するWebサイト制作、ランディングページ制作、Webサイトの運用・保守その他これらに関連するサービス（以下「本サービス」といいます。）および当方が運営するWebサイト（以下「本サイト」といいます。）において取得する個人情報その他の情報について、その重要性を認識し、個人情報の保護に関する法律その他の関係法令・ガイドラインを遵守するとともに、以下のとおりプライバシーポリシー（以下「本ポリシー」といいます。）を定め、適切な取扱いおよび保護に努めます。

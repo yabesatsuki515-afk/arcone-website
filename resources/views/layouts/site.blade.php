@@ -11,11 +11,9 @@
 @section('content')
     @yield('before_site')
 
-    @if (request()->routeIs('blog.admin.*'))
-        <canvas id="bg-wave" class="bg-wave" aria-hidden="true"></canvas>
-    @endif
+    <canvas id="bg-wave" class="bg-wave" aria-hidden="true"></canvas>
 
-    <div id="site-content" @class(['unified-site' => ! request()->routeIs('blog.admin.*')])>
+    <div id="site-content" @class(['site-typography' => ! request()->routeIs('blog.admin.*')])>
         <a href="#main" class="skip-link">メインコンテンツへスキップ</a>
 
         <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50 transition-all duration-700">
@@ -81,10 +79,6 @@
         <main id="main" @class(['pt-24 sm:pt-28 lg:pt-32' => $offsetHeader ?? false])>
             @yield('main')
         </main>
-
-        @unless (request()->routeIs('contact', 'services', 'blog.admin.*'))
-            @include('partials.site-contact')
-        @endunless
 
         <footer class="border-t border-arcone-line bg-white py-12">
             <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-8 px-6 sm:flex-row lg:px-12">

@@ -1,0 +1,14 @@
+/* Match public page typography to the homepage hero. */
+#site-content.site-typography,
+#site-content.site-typography :where(*:not(svg, svg *, code, pre, kbd, samp)):not(.fv, .fv *) {
+    font-family: var(--font-sans);
+    font-weight: 500;
+}
+
+#site-content.site-typography :is(h3, h4, h5, h6, h3 *, h4 *, h5 *, h6 *, strong, b, th, .section-label, .svc-catalog-kicker, .contact-panel-kicker, .svc-module-label, .work-case-industry, .str-num, .str-hook, .why-kenten, .why-pill, .faq-q, .faq-question, .btn-primary, .purpose-card span, .stat-value, .sup-chat-head, .sup-bubble small, .font-semibold, .font-bold, .font-extrabold, .font-black):not(.fv, .fv *) {
+    font-weight: 700;
+}
+
+#site-content.site-typography :is(h1, h2, h1 *, h2 *):not(.fv, .fv *) {
+    font-weight: 900;
+}

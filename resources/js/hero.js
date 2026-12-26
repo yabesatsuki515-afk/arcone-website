@@ -240,6 +240,8 @@ uniform vec3 uEye;
 uniform vec3 uLight;
 uniform float uTime;
 uniform vec4 uPearl;
+uniform sampler2D uLogo;
+uniform float uLogoReady;
 
 in vec3 vPos;
 in vec3 vNormal;
@@ -295,6 +297,27 @@ void main() {
         vec3 pearl = mix(vec3(.93, .95, .96), sheen, .2 + .3 * fresnel) * (diffuse * .85 + .38 + .18 * n.y);
         pearl += reflected * (.12 + .7 * fresnel);
         pearl += pow(max(dot(n, normalize(uLight + v)), 0.), 220.) * 1.5 * shade;
+        if (uLogoReady > 0.) {
+            vec3 forward = normalize(uEye - uPearl.xyz);
+            vec3 right = normalize(cross(vec3(0., 1., 0.), forward));
+            vec3 up = cross(forward, right);
+            float sway = sin(uTime * .65) * .12;
+            vec3 turnedForward = forward * cos(sway) + right * sin(sway);
+            vec3 turnedRight = right * cos(sway) - forward * sin(sway);
+            vec3 surface = normalize(vNormal);
+            vec2 projected = vec2(dot(surface, turnedRight), dot(surface, up));
+            float facing = dot(surface, turnedForward);
+            float radial = length(projected);
+            float angle = atan(radial, facing);
+            vec2 curved = projected * (radial > .0001 ? angle / radial : 1.);
+            vec2 uv = vec2(.5 + curved.x / 1.85, .5 - curved.y / 1.85);
+            vec4 logo = texture(uLogo, uv);
+            if (facing > 0. && all(greaterThanEqual(uv, vec2(0.))) && all(lessThanEqual(uv, vec2(1.)))) {
+                vec3 ink = pow(logo.rgb / max(logo.a, .0001), vec3(2.2));
+                float lighting = .88 + .12 * mix(.55, 1., shade) * (.65 + .35 * max(dot(n, uLight), 0.));
+                pearl = mix(pearl, ink * lighting, logo.a);
+            }
+        }
         outColor = vec4(pow(clamp(pearl, 0., 1.), vec3(1. / 2.2)), 1.);
         return;
     }
@@ -514,7 +537,25 @@ function createShadowTarget(gl) {
     return { texture, framebuffer };
 }
 
-function createScene(gl, compact) {
+function createLogoCanvas(image) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 1024;
+    const ctx = canvas.getContext('2d');
+
+    // Stack the existing mark and wordmark so the logo fits the round surface.
+    const iconHeight = 500;
+    const iconWidth = iconHeight * 341 / 284;
+    ctx.drawImage(image, 0, 0, 341, 284, (1024 - iconWidth) / 2, 145, iconWidth, iconHeight);
+
+    const wordWidth = 880;
+    const wordHeight = wordWidth * 89 / 675;
+    ctx.drawImage(image, 348, 110, 675, 89, (1024 - wordWidth) / 2, 685, wordWidth, wordHeight);
+
+    return canvas;
+}
+
+function createScene(gl, compact, logo) {
     const blade = createProgram(gl, BLADE_VERTEX, BLADE_FRAGMENT);
     const depth = createProgram(gl, BLADE_VERTEX, DEPTH_FRAGMENT);
     const wall = createProgram(gl, WALL_VERTEX, WALL_FRAGMENT);
@@ -526,6 +567,17 @@ function createScene(gl, compact) {
     const lightMatrix = multiply(orthographic(2.7, 1, 11), lookAt(light.map((value) => value * 6)));
 
     gl.enable(gl.DEPTH_TEST);
+
+    const logoTexture = gl.createTexture();
+    let uploadedLogo = null;
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, logoTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.activeTexture(gl.TEXTURE0);
 
     function setShape(target, matrix, state) {
         gl.useProgram(target.program);
@@ -566,6 +618,19 @@ function createScene(gl, compact) {
         gl.bindTexture(gl.TEXTURE_2D, shadow.texture);
 
         setShape(blade, state.viewProjection, state);
+        if (logo.canvas && uploadedLogo !== logo.canvas) {
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, logoTexture);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, logo.canvas);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+            gl.generateMipmap(gl.TEXTURE_2D);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+            gl.activeTexture(gl.TEXTURE0);
+            uploadedLogo = logo.canvas;
+        }
+        gl.uniform1i(blade.at('uLogo'), 1);
+        gl.uniform1f(blade.at('uLogoReady'), uploadedLogo ? 1 : 0);
         gl.uniformMatrix4fv(blade.at('uLightMatrix'), false, lightMatrix);
         gl.uniform3fv(blade.at('uEye'), state.eye);
         gl.uniform3fv(blade.at('uLight'), light);
@@ -602,9 +667,10 @@ export function initHero() {
     const compact = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
 
     let render;
+    const logo = { canvas: null };
 
     try {
-        render = createScene(gl, compact);
+        render = createScene(gl, compact, logo);
     } catch (error) {
         console.error(error);
         hero.classList.add('is-static');
@@ -848,7 +914,7 @@ export function initHero() {
     });
 
     canvas.addEventListener('webglcontextrestored', () => {
-        render = createScene(gl, compact);
+        render = createScene(gl, compact, logo);
         hero.classList.add('is-ready');
         update();
     });
@@ -868,6 +934,16 @@ export function initHero() {
 
     document.addEventListener('visibilitychange', update);
     reducedMotion.addEventListener('change', update);
+
+    const logoImage = new Image();
+    logoImage.onload = () => {
+        logo.canvas = createLogoCanvas(logoImage);
+
+        if (!gl.isContextLost()) {
+            draw();
+        }
+    };
+    logoImage.src = hero.dataset.heroLogo;
 
     resize();
     hero.classList.add('is-ready');

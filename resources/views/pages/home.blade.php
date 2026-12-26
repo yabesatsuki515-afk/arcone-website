@@ -150,7 +150,7 @@
     </style>
 
     {{-- Hero --}}
-    <section class="fv" data-hero aria-labelledby="hero-title">
+    <section class="fv" data-hero data-hero-logo="{{ asset('images/logo-arc-one-transparent.png') }}" aria-labelledby="hero-title">
         <h1 id="hero-title" class="sr-only">ARC ONE（アークワン） まだ知られていない価値を、未来の出会いへ</h1>
         <canvas aria-hidden="true"></canvas>
         <button type="button" class="fv-toggle" data-hero-toggle aria-label="アニメーションを停止">

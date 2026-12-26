@@ -879,16 +879,22 @@
     <div class="services-page">
         @if ($showImportance)
         {{-- ① ホームページの重要性 --}}
-        <section class="py-24 sm:py-32 lg:py-40" aria-labelledby="services-importance-title">
-            <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
-                <div class="reveal mx-auto max-w-3xl text-center" data-reveal>
-                    <p class="section-label">Why Website</p>
-                    <{{ $titleTag }} id="services-importance-title" class="section-title mt-8 text-[1.75rem] sm:text-3xl lg:text-[2.85rem] lg:leading-[1.45]">
-                        ホームページは、<br class="sm:hidden">会社の“顔”です。
+        <section class="page-intro" aria-labelledby="services-importance-title">
+            <div class="page-intro-inner">
+                <div class="page-intro-copy">
+                    <p class="section-label">Services</p>
+                    <{{ $titleTag }} id="services-importance-title" class="page-intro-title">
+                        ホームページは、<br>会社の“顔”です。
                     </{{ $titleTag }}>
                 </div>
-
-                <div class="svc-importance-copy reveal mx-auto mt-14 max-w-2xl space-y-8 text-center sm:mt-16 sm:space-y-10" data-reveal>
+                <div class="page-intro-art" aria-hidden="true">
+                    <canvas data-arc-art></canvas>
+                </div>
+            </div>
+        </section>
+        <section class="py-24 sm:py-32 lg:py-40">
+            <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+                <div class="svc-importance-copy reveal max-w-3xl space-y-8 sm:space-y-10" data-reveal>
                     <p class="text-base leading-[2.05] sm:text-lg sm:leading-[2.15]">
                         今の時代、多くのお客様は問い合わせ前に<br class="hidden sm:inline">
                         必ずホームページを確認します。
@@ -916,6 +922,7 @@
             <div class="mx-auto max-w-[1100px] px-6 lg:px-12">
                 <div class="why-hero reveal" data-reveal="scale">
                     <div class="why-hero-copy">
+                        <p class="section-label">About ARC ONE</p>
                         <h2 id="services-strength-title">
                             ARC ONEだから実現できる<br>
                             ホームページ制作
@@ -1117,6 +1124,7 @@
             <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
                 <div class="sup-layout">
                     <div class="reveal" data-reveal>
+                        <p class="section-label">Support</p>
                         <h2 id="services-support-title" class="section-title">
                             公開後も<br>しっかりサポート
                         </h2>

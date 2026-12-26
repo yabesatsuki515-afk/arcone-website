@@ -1,8 +1,18 @@
 import { initHero } from './hero.js';
 import { initIntro } from './intro.js';
 import { initWave } from './wave.js';
+import { initArcArt } from './arc-art.js';
 
 function initScrollReveal() {
+    if (document.querySelector('.unified-site')) {
+        document.querySelectorAll('#main .work-case, #main .blog-entry, #main .contact-form-card').forEach((el) => {
+            if (!el.classList.contains('reveal') && !el.parentElement.closest('.reveal')) {
+                el.classList.add('reveal');
+                el.setAttribute('data-reveal', 'up');
+            }
+        });
+    }
+
     const elements = document.querySelectorAll('[data-reveal]');
 
     if (!elements.length) {
@@ -24,7 +34,7 @@ function initScrollReveal() {
                 }
             });
         },
-        { threshold: 0.14, rootMargin: '0px 0px -8% 0px' },
+        { threshold: 0.05, rootMargin: '0px 0px -5% 0px' },
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -177,6 +187,7 @@ function initSmoothAnchorScroll() {
 document.addEventListener('DOMContentLoaded', () => {
     initWave();
     initHero();
+    initArcArt();
 
     initIntro(() => {
         initScrollReveal();

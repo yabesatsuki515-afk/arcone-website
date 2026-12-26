@@ -507,7 +507,7 @@
 
     <section class="py-14 sm:py-28 lg:py-40" aria-label="制作実績">
         <div class="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
-            <div class="flex flex-col justify-between gap-6 text-center sm:gap-8 sm:text-left lg:flex-row lg:items-end">
+            <div class="flex flex-col justify-between gap-6 text-left sm:gap-8 lg:flex-row lg:items-end">
                 <div class="reveal" data-reveal="skew-left">
                     <p class="section-label">Works</p>
                     <h2 class="section-title mt-6">制作実績</h2>
@@ -570,7 +570,8 @@
     {{-- FAQ --}}
     <section class="py-14 sm:py-28 lg:py-40" aria-label="よくある質問">
         <div class="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-12">
-            <div class="reveal text-center" data-reveal="scale">
+            <div class="reveal text-left" data-reveal="up">
+                <p class="section-label">FAQ</p>
                 <h2 class="section-title">よくある質問</h2>
             </div>
             <div class="faq-list mt-10 sm:mt-14">

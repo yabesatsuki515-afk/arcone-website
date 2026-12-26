@@ -408,7 +408,7 @@
 
         .services-page .str-num {
             margin: 0;
-            font-family: var(--font-serif);
+            font-family: var(--font-sans);
             font-size: 1.35rem;
             font-weight: 700;
             line-height: 1.4;

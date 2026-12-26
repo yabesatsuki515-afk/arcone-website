@@ -1,3 +1,4 @@
+import { initHero } from './hero.js';
 import { initIntro } from './intro.js';
 import { initWave } from './wave.js';
 
@@ -175,6 +176,7 @@ function initSmoothAnchorScroll() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initWave();
+    initHero();
 
     initIntro(() => {
         initScrollReveal();

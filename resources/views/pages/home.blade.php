@@ -251,40 +251,6 @@
             transform: translate(2px, -2px);
         }
 
-        .fv-toggle {
-            position: absolute;
-            z-index: 2;
-            left: 16px;
-            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-            display: none;
-            place-items: center;
-            width: 44px;
-            height: 44px;
-            color: #1a4a8c;
-            opacity: .45;
-            cursor: pointer;
-            transition: opacity .2s;
-        }
-
-        .fv.is-ready .fv-toggle {
-            display: grid;
-        }
-
-        .fv-toggle:hover,
-        .fv-toggle:focus-visible {
-            opacity: 1;
-        }
-
-        .fv-toggle svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .fv:not(.is-paused) [data-play],
-        .fv.is-paused [data-pause] {
-            display: none;
-        }
-
         @media (min-width: 640px) {
             .fv {
                 --fv-header: calc(89px + env(safe-area-inset-top, 0px));
@@ -357,10 +323,6 @@
                 height: 42px;
             }
 
-            .fv-toggle {
-                left: 24px;
-                bottom: 20px;
-            }
         }
 
         @media (max-height: 700px) and (max-width: 1023px) {
@@ -406,10 +368,6 @@
                 padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
             }
 
-            .fv-toggle {
-                bottom: 0;
-                height: 36px;
-            }
         }
 
         @media (max-height: 540px) and (orientation: landscape) and (max-width: 1023px) {
@@ -445,11 +403,6 @@
                 padding: 16px 20px 16px 28px;
             }
 
-            .fv-toggle {
-                left: auto;
-                right: 8px;
-                bottom: 4px;
-            }
 
         }
 
@@ -472,12 +425,6 @@
             to {
                 opacity: 1;
                 transform: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .fv.is-ready .fv-toggle {
-                display: none;
             }
         }
 
@@ -514,10 +461,6 @@
                 </span>
             </a>
         </div>
-        <button type="button" class="fv-toggle" data-hero-toggle aria-label="アニメーションを停止">
-            <svg data-pause viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg>
-            <svg data-play viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
-        </button>
     </section>
 
     @include('partials.services-content', ['titleTag' => 'h2', 'showImportance' => false, 'showCta' => false, 'showOffers' => false])

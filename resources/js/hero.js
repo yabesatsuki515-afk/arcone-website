@@ -682,7 +682,6 @@ export function initHero() {
         return;
     }
 
-    const toggle = hero.querySelector('[data-hero-toggle]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
 
@@ -703,7 +702,6 @@ export function initHero() {
     let previous = 0;
     let frame = 0;
     let visible = true;
-    let paused = false;
     let sampledFrames = 0;
     let sampledSeconds = 0;
     let beforeReduction = null;
@@ -866,7 +864,7 @@ export function initHero() {
         if (reducedMotion.matches) {
             time = INTRO_SECONDS;
             draw();
-        } else if (visible && !paused && !document.hidden) {
+        } else if (visible && !document.hidden) {
             frame = requestAnimationFrame(tick);
         } else {
             draw();
@@ -874,7 +872,7 @@ export function initHero() {
     }
 
     hero.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('button, a')) {
+        if (event.target.closest('a')) {
             return;
         }
 
@@ -924,13 +922,6 @@ export function initHero() {
     window.addEventListener('pointercancel', release);
     document.documentElement.addEventListener('pointerleave', () => {
         pointer.targetStrength = 0;
-    });
-
-    toggle?.addEventListener('click', () => {
-        paused = !paused;
-        hero.classList.toggle('is-paused', paused);
-        toggle.setAttribute('aria-label', paused ? 'アニメーションを再生' : 'アニメーションを停止');
-        update();
     });
 
     canvas.addEventListener('webglcontextlost', (event) => {

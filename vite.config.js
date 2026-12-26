@@ -11,12 +11,15 @@ export default defineConfig({
             fonts: [
                 bunny('Zen Kaku Gothic New', {
                     weights: [400, 500, 700, 900],
+                    preload: false,
                 }),
                 bunny('Zen Old Mincho', {
                     weights: [400, 600, 700, 900],
+                    preload: false,
                 }),
                 bunny('Syne', {
                     weights: [600, 700, 800],
+                    preload: false,
                 }),
             ],
         }),

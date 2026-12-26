@@ -1146,23 +1146,23 @@ body:has(.unified-site) {
 }
 
 /* Extend contact and reading backgrounds beneath the fixed header */
-.unified-site #main > section.contact-page,
-.unified-site #main > section.reading-page {
+.unified-site #main > section.contact-page.contact-page,
+.unified-site #main > section.reading-page.reading-page {
     margin-top: -6rem;
     padding-top: calc(6rem + 40px);
 }
 
 @media (min-width: 640px) {
-    .unified-site #main > section.contact-page,
-    .unified-site #main > section.reading-page {
+    .unified-site #main > section.contact-page.contact-page,
+    .unified-site #main > section.reading-page.reading-page {
         margin-top: -7rem;
         padding-top: calc(7rem + 48px);
     }
 }
 
 @media (min-width: 1024px) {
-    .unified-site #main > section.contact-page,
-    .unified-site #main > section.reading-page {
+    .unified-site #main > section.contact-page.contact-page,
+    .unified-site #main > section.reading-page.reading-page {
         margin-top: -8rem;
         padding-top: calc(8rem + 48px);
     }

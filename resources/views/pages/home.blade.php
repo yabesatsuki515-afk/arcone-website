@@ -164,8 +164,19 @@
         }
 
         .fv.is-static .fv-stage {
-            background: url('{{ asset('images/fv/sculpture.jpg') }}') center / contain no-repeat;
-            mask-image: radial-gradient(ellipse closest-side, #000 70%, transparent 100%);
+            container-type: size;
+        }
+
+        .fv.is-static .fv-stage::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            height: min(104cqh, 104cqw);
+            aspect-ratio: 16 / 9;
+            transform: translate(-50%, -50%);
+            background: url('{{ asset('images/fv/sculpture.jpg') }}') center / cover no-repeat;
+            mask-image: radial-gradient(ellipse 30% 50% at center, #000 72%, transparent 100%);
         }
 
         .fv-actions {
@@ -264,7 +275,7 @@
                 --fv-pad: max(48px, calc((100% - 1400px) / 2 + 48px));
                 display: grid;
                 grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-                grid-template-rows: 1fr auto auto 1fr;
+                grid-template-rows: .55fr auto auto 1.45fr;
             }
 
             .fv-copy {
@@ -298,7 +309,7 @@
                 grid-column: 2;
                 grid-row: 1 / -1;
                 min-height: 400px;
-                margin: 24px 24px 24px 0;
+                margin: 40px 64px 48px 24px;
             }
 
             .fv-actions {
@@ -334,6 +345,39 @@
             }
         }
 
+        @media (max-height: 620px) and (orientation: portrait) {
+            .fv-copy {
+                padding-top: 16px;
+            }
+
+            .fv-eyebrow::after {
+                margin-top: 8px;
+            }
+
+            .fv-title {
+                margin-top: 12px;
+                font-size: min(9vw, 48px);
+            }
+
+            .fv-description {
+                margin-top: 8px;
+            }
+
+            .fv-stage {
+                min-height: 180px;
+                margin: 4px 0;
+            }
+
+            .fv-actions {
+                padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .fv-toggle {
+                bottom: 0;
+                height: 36px;
+            }
+        }
+
         @media (max-height: 540px) and (orientation: landscape) and (max-width: 1023px) {
             .fv {
                 display: grid;
@@ -365,7 +409,13 @@
                 grid-column: 1;
                 grid-row: 3;
                 justify-content: flex-start;
-                padding: 20px 0 40px 28px;
+                padding: 16px 0 16px 28px;
+            }
+
+            .fv-toggle {
+                left: auto;
+                right: 8px;
+                bottom: 4px;
             }
 
             .fv-cta {

@@ -35,6 +35,10 @@ const FORMS = [
     { tilt: [0.3, 0.3, 0.1], scale: 1, pearl: (time) => [0, 0, 0.12 * Math.sin(time * 1.1), 0.3] },
 ];
 
+// Scale wider forms down so they stay clear of the headline and screen edges.
+const FRAME_SCALE = [1, 1, 0.68, 0.76, 0.94];
+const PORTRAIT_FRAME_SCALE = [1, 1, 0.7, 0.94, 0.94];
+
 const HOLD_SECONDS = 3.6;
 const MORPH_SECONDS = 3;
 const INTRO_SECONDS = 3.2;
@@ -753,7 +757,9 @@ export function initHero() {
             camera.aspect < 0.8 ? { ...FORMS[index], ...FORMS[index].portrait } : FORMS[index]
         ));
         const tilt = start.tilt.map((value, axis) => value + (end.tilt[axis] - value) * blend);
-        const scale = start.scale + (end.scale - start.scale) * blend;
+        const frameScale = camera.aspect < 0.8 ? PORTRAIT_FRAME_SCALE : FRAME_SCALE;
+        const fit = frameScale[from] + (frameScale[to] - frameScale[from]) * blend;
+        const scale = (start.scale + (end.scale - start.scale) * blend) * fit;
         const distance = camera.distance * (1 + 0.05 * Math.sin(time * 0.21));
         const eye = [
             Math.sin(time * 0.17) * 0.5 + pointer.x * 0.12,

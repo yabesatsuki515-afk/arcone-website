@@ -61,22 +61,22 @@
 @section('main')
     <style>
         .fv {
+            --fv-header: calc(73px + env(safe-area-inset-top, 0px));
+            --fv-pad: clamp(22px, 7.5vw, 48px);
             position: relative;
             isolation: isolate;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
             width: 100%;
-            height: 100vh;
-            height: 100svh;
-            min-height: 520px;
-            background: linear-gradient(160deg, #e2f8ef, #f8fdfb 45%, #cfe5fa);
+            min-height: 100vh;
+            min-height: 100svh;
+            padding-top: var(--fv-header);
+            background: linear-gradient(160deg, #e2f8ef, #eaf8f6 45%, #cfe5fa);
             cursor: grab;
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
-        }
-
-        .fv.is-static {
-            background: #d8ecf5 url('{{ asset('images/fv/sculpture.jpg') }}') center / cover no-repeat;
         }
 
         .fv:active {
@@ -97,10 +97,128 @@
             opacity: 1;
         }
 
+        .fv-copy,
+        .fv-stage,
+        .fv-actions {
+            position: relative;
+            z-index: 1;
+        }
+
+        .fv-copy,
+        .fv-stage {
+            pointer-events: none;
+        }
+
+        .fv-copy {
+            flex: none;
+            padding: clamp(28px, 4.5svh, 48px) var(--fv-pad) 0;
+            color: #07142d;
+        }
+
+        .fv-eyebrow {
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: clamp(11px, 3.1vw, 14px);
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: .055em;
+        }
+
+        .fv-eyebrow::after {
+            content: '';
+            display: block;
+            width: clamp(64px, 19vw, 96px);
+            height: 3px;
+            margin-top: 12px;
+            background: linear-gradient(90deg, #00c98b, #0072ce);
+        }
+
+        .fv-title {
+            margin: clamp(20px, 3svh, 30px) 0 0;
+            color: #07142d;
+            font-family: var(--font-sans);
+            font-size: min(10.65vw, 72px);
+            font-weight: 900;
+            line-height: 1.23;
+            letter-spacing: -.025em;
+        }
+
+        .fv-title > span {
+            display: block;
+            white-space: nowrap;
+        }
+
+        .fv-description {
+            margin: clamp(12px, 1.8svh, 18px) 0 0;
+            font-size: min(4.65vw, 24px);
+            font-weight: 500;
+            line-height: 1.6;
+            letter-spacing: -.01em;
+            white-space: nowrap;
+        }
+
+        .fv-stage {
+            flex: 1 1 0;
+            min-height: 250px;
+            margin: 12px 0;
+        }
+
+        .fv.is-static .fv-stage {
+            background: url('{{ asset('images/fv/sculpture.jpg') }}') center / contain no-repeat;
+            mask-image: radial-gradient(ellipse closest-side, #000 70%, transparent 100%);
+        }
+
+        .fv-actions {
+            flex: none;
+            display: flex;
+            justify-content: center;
+            padding: 0 20px calc(64px + env(safe-area-inset-bottom, 0px));
+            pointer-events: none;
+        }
+
+        .fv-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-width: min(280px, 100%);
+            min-height: 56px;
+            padding: 14px 36px;
+            border-radius: 9999px;
+            background: #0b1d3d;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: .02em;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: background-color .2s, transform .2s, box-shadow .2s;
+        }
+
+        .fv-cta svg {
+            width: 20px;
+            height: 20px;
+            flex: none;
+            transition: transform .2s;
+        }
+
+        .fv-cta:hover {
+            background: #163b70;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(11, 29, 61, .18);
+        }
+
+        .fv-cta:hover svg {
+            transform: translateX(3px);
+        }
+
         .fv-toggle {
             position: absolute;
+            z-index: 2;
             left: 16px;
-            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
             display: none;
             place-items: center;
             width: 44px;
@@ -130,6 +248,155 @@
             display: none;
         }
 
+        @media (min-width: 640px) {
+            .fv {
+                --fv-header: calc(89px + env(safe-area-inset-top, 0px));
+            }
+
+            .fv-description {
+                font-size: 22px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .fv {
+                --fv-header: calc(105px + env(safe-area-inset-top, 0px));
+                --fv-pad: max(48px, calc((100% - 1400px) / 2 + 48px));
+                display: grid;
+                grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+                grid-template-rows: 1fr auto auto 1fr;
+            }
+
+            .fv-copy {
+                grid-column: 1;
+                grid-row: 2;
+                padding: 0 0 0 var(--fv-pad);
+            }
+
+            .fv-eyebrow {
+                font-size: 13px;
+                letter-spacing: .08em;
+            }
+
+            .fv-eyebrow::after {
+                width: 88px;
+                margin-top: 16px;
+            }
+
+            .fv-title {
+                margin-top: 32px;
+                font-size: clamp(40px, 4.65vw, 76px);
+            }
+
+            .fv-description {
+                margin-top: 24px;
+                font-size: clamp(16px, 1.45vw, 21px);
+                letter-spacing: 0;
+            }
+
+            .fv-stage {
+                grid-column: 2;
+                grid-row: 1 / -1;
+                min-height: 400px;
+                margin: 24px 24px 24px 0;
+            }
+
+            .fv-actions {
+                grid-column: 1;
+                grid-row: 3;
+                justify-content: flex-start;
+                padding: 40px 0 0 var(--fv-pad);
+            }
+
+            .fv-toggle {
+                left: 24px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-height: 700px) and (max-width: 1023px) {
+            .fv-copy {
+                padding-top: 22px;
+            }
+
+            .fv-title {
+                margin-top: 16px;
+                font-size: min(9.5vw, 56px);
+            }
+
+            .fv-actions {
+                padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .fv-cta {
+                min-height: 50px;
+                padding-block: 10px;
+            }
+        }
+
+        @media (max-height: 540px) and (orientation: landscape) and (max-width: 1023px) {
+            .fv {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr auto auto 1fr;
+            }
+
+            .fv-copy {
+                grid-column: 1;
+                grid-row: 2;
+                padding: 16px 0 0 28px;
+            }
+
+            .fv-title {
+                font-size: clamp(28px, 5vw, 44px);
+            }
+
+            .fv-description {
+                font-size: 14px;
+            }
+
+            .fv-stage {
+                grid-column: 2;
+                grid-row: 1 / -1;
+                min-height: 0;
+            }
+
+            .fv-actions {
+                grid-column: 1;
+                grid-row: 3;
+                justify-content: flex-start;
+                padding: 20px 0 40px 28px;
+            }
+
+            .fv-cta {
+                min-width: 0;
+                padding-inline: 24px;
+                font-size: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .fv-copy > *,
+            .fv-actions {
+                animation: fv-enter .9s cubic-bezier(.16, .8, .24, 1) both;
+            }
+
+            .fv-copy > :nth-child(2) { animation-delay: .08s; }
+            .fv-copy > :nth-child(3) { animation-delay: .16s; }
+            .fv-actions { animation-delay: .24s; }
+        }
+
+        @keyframes fv-enter {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .fv.is-ready .fv-toggle {
                 display: none;
@@ -151,8 +418,19 @@
 
     {{-- Hero --}}
     <section class="fv" data-hero data-hero-logo="{{ asset('images/logo-arc-one-transparent.png') }}" aria-labelledby="hero-title">
-        <h1 id="hero-title" class="sr-only">ARC ONE（アークワン） まだ知られていない価値を、未来の出会いへ</h1>
         <canvas aria-hidden="true"></canvas>
+        <div class="fv-copy">
+            <p class="fv-eyebrow" lang="en">WEB DESIGN &amp; DEVELOPMENT</p>
+            <h1 id="hero-title" class="fv-title"><span>そのビジネスに、</span><span>次の進化を。</span></h1>
+            <p class="fv-description">企業の未来をつくるホームページ制作。</p>
+        </div>
+        <div class="fv-stage" data-hero-stage aria-hidden="true"></div>
+        <div class="fv-actions">
+            <a href="{{ route('contact') }}" class="fv-cta">
+                無料相談はこちら
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+        </div>
         <button type="button" class="fv-toggle" data-hero-toggle aria-label="アニメーションを停止">
             <svg data-pause viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg>
             <svg data-play viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>

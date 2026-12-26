@@ -412,13 +412,13 @@ function lookAt(eye) {
     ]);
 }
 
-function perspective(fov, aspect, near, far, shiftY) {
+function perspective(fov, aspect, near, far, shiftY, shiftX = 0) {
     const f = 1 / Math.tan(fov / 2);
 
     return new Float32Array([
         f / aspect, 0, 0, 0,
         0, f, 0, 0,
-        0, shiftY, (far + near) / (near - far), -1,
+        shiftX, shiftY, (far + near) / (near - far), -1,
         0, 0, (2 * far * near) / (near - far), 0,
     ]);
 }
@@ -653,6 +653,23 @@ export function initHero() {
         return;
     }
 
+    const header = document.getElementById('site-header');
+    const headerBar = header?.firstElementChild;
+    const stage = hero.querySelector('[data-hero-stage]');
+
+    function syncHeader() {
+        if (headerBar) {
+            const top = parseFloat(getComputedStyle(header).paddingTop) || 0;
+            hero.style.setProperty('--fv-header', `${headerBar.offsetHeight + top + 1}px`);
+        }
+    }
+
+    syncHeader();
+
+    if (headerBar) {
+        new ResizeObserver(syncHeader).observe(headerBar);
+    }
+
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
 
     if (!gl) {
@@ -662,7 +679,6 @@ export function initHero() {
     }
 
     const toggle = hero.querySelector('[data-hero-toggle]');
-    const header = document.getElementById('site-header');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
 
@@ -688,7 +704,7 @@ export function initHero() {
     let sampledSeconds = 0;
     let beforeReduction = null;
     let adaptive = true;
-    let camera = { distance: 6, aspect: 1, shift: 0 };
+    let camera = { distance: 6, aspect: 1, shift: 0, shiftX: 0 };
     let dragging = null;
 
     const pointer = { x: 0, y: 0, strength: 0, targetX: 0, targetY: 0, targetStrength: 0 };
@@ -696,18 +712,22 @@ export function initHero() {
     const drag = { yaw: 0, pitch: 0, velocityYaw: 0, velocityPitch: 0 };
 
     function resize() {
-        const { width, height } = hero.getBoundingClientRect();
+        const bounds = hero.getBoundingClientRect();
+        const { width, height } = bounds;
         canvas.width = Math.max(1, Math.round(width * pixelRatio));
         canvas.height = Math.max(1, Math.round(height * pixelRatio));
 
-        const headerHeight = header?.offsetHeight ?? 0;
+        const area = stage.getBoundingClientRect();
         const aspect = width / height;
-        const usable = (height - headerHeight) / height;
-        const halfHeight = Math.max(1.68 / usable, 1.6 / aspect);
+        const halfHeight = Math.max(
+            1.5 * height / Math.max(1, area.height),
+            1.48 * height / Math.max(1, area.width),
+        );
         camera = {
             aspect,
             distance: halfHeight / Math.tan(FIELD_OF_VIEW / 2),
-            shift: headerHeight / height,
+            shift: (area.top - bounds.top + area.height / 2) / height * 2 - 1,
+            shiftX: 1 - (area.left - bounds.left + area.width / 2) / width * 2,
         };
     }
 
@@ -716,7 +736,7 @@ export function initHero() {
         const halfHeight = camera.distance * Math.tan(FIELD_OF_VIEW / 2);
 
         return [
-            ((event.clientX - bounds.left) / bounds.width * 2 - 1) * halfHeight * camera.aspect,
+            ((event.clientX - bounds.left) / bounds.width * 2 - 1 + camera.shiftX) * halfHeight * camera.aspect,
             (1 - (event.clientY - bounds.top) / bounds.height * 2 + camera.shift) * halfHeight,
         ];
     }
@@ -761,7 +781,7 @@ export function initHero() {
             width: canvas.width,
             height: canvas.height,
             eye,
-            viewProjection: multiply(perspective(FIELD_OF_VIEW, camera.aspect, 0.5, 40, camera.shift), lookAt(eye)),
+            viewProjection: multiply(perspective(FIELD_OF_VIEW, camera.aspect, 0.5, 40, camera.shift, camera.shiftX), lookAt(eye)),
             model,
             pearl: [...pearl, local[3] * scale * appear],
             pointer: [pointer.x, pointer.y, pointer.strength, 0],
@@ -848,7 +868,7 @@ export function initHero() {
     }
 
     hero.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('button')) {
+        if (event.target.closest('button, a')) {
             return;
         }
 
@@ -919,13 +939,15 @@ export function initHero() {
         update();
     });
 
-    new ResizeObserver(() => {
+    const resizeObserver = new ResizeObserver(() => {
         resize();
 
         if (!gl.isContextLost()) {
             draw();
         }
-    }).observe(hero);
+    });
+    resizeObserver.observe(hero);
+    resizeObserver.observe(stage);
 
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;

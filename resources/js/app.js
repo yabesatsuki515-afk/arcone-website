@@ -1,3 +1,4 @@
+import { initHero } from './hero.js';
 import { initIntro } from './intro.js';
 import { initWave } from './wave.js';
 
@@ -5,6 +6,12 @@ function initScrollReveal() {
     const elements = document.querySelectorAll('[data-reveal]');
 
     if (!elements.length) {
+        return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+
         return;
     }
 
@@ -17,7 +24,7 @@ function initScrollReveal() {
                 }
             });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+        { threshold: 0.14, rootMargin: '0px 0px -8% 0px' },
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -169,6 +176,7 @@ function initSmoothAnchorScroll() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initWave();
+    initHero();
 
     initIntro(() => {
         initScrollReveal();

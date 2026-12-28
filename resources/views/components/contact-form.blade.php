@@ -23,6 +23,10 @@
         >
             @csrf
 
+            @error('mail')
+                <p class="form-error" role="alert">{{ $message }}</p>
+            @enderror
+
             <div class="form-field">
                 <label for="company_name" class="form-label">
                     会社名

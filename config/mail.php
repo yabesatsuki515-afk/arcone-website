@@ -16,7 +16,7 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
-    'contact_to' => env('CONTACT_MAIL_TO'),
+    'contact_to' => env('CONTACT_MAIL_TO') ?: (filter_var(env('MAIL_USERNAME'), FILTER_VALIDATE_EMAIL) ? env('MAIL_USERNAME') : null),
 
     /*
     |--------------------------------------------------------------------------

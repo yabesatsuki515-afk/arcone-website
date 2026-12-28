@@ -18,7 +18,15 @@ class ContactInquiryMail extends Mailable
 
     public function envelope(): Envelope
     {
+        $username = config('mail.mailers.smtp.username');
+        $from = null;
+
+        if (config('mail.default') === 'smtp' && is_string($username) && filter_var($username, FILTER_VALIDATE_EMAIL)) {
+            $from = new Address($username, 'ARC ONE');
+        }
+
         return new Envelope(
+            from: $from,
             subject: '【ARC ONE】ホームページからお問い合わせがありました',
             replyTo: [new Address($this->inquiry->email)],
         );

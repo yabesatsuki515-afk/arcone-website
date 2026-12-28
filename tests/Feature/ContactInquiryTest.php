@@ -1,5 +1,6 @@
 <?php
 
+use App\Mail\ContactInquiryMail;
 use App\Models\ContactInquiry;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
@@ -165,4 +166,55 @@ it('does not report success in production when mail is only logged', function ()
     ])
         ->assertSessionHasErrors('mail')
         ->assertSessionMissing('contact_submitted');
+});
+
+it('uses the authenticated SMTP account as the sender for Xserver', function () {
+    config([
+        'mail.default' => 'smtp',
+        'mail.mailers.smtp.username' => 'info@example.com',
+    ]);
+
+    $inquiry = ContactInquiry::factory()->create(['email' => 'taro@example.com']);
+    $envelope = (new ContactInquiryMail($inquiry))->envelope();
+
+    expect($envelope->from->address)->toBe('info@example.com')
+        ->and($envelope->from->name)->toBe('ARC ONE')
+        ->and($envelope->replyTo[0]->address)->toBe('taro@example.com');
+});
+
+it('defaults the notification recipient to the SMTP account', function () {
+    $previous = [];
+    foreach (['CONTACT_MAIL_TO', 'MAIL_USERNAME'] as $key) {
+        $previous[$key] = [$_ENV[$key] ?? null, $_SERVER[$key] ?? null, getenv($key)];
+    }
+
+    try {
+        $_ENV['CONTACT_MAIL_TO'] = $_SERVER['CONTACT_MAIL_TO'] = null;
+        putenv('CONTACT_MAIL_TO=');
+        $_ENV['MAIL_USERNAME'] = $_SERVER['MAIL_USERNAME'] = 'info@example.com';
+        putenv('MAIL_USERNAME=info@example.com');
+
+        expect((require config_path('mail.php'))['contact_to'])->toBe('info@example.com');
+
+        $_ENV['CONTACT_MAIL_TO'] = $_SERVER['CONTACT_MAIL_TO'] = 'owner@example.com';
+        putenv('CONTACT_MAIL_TO=owner@example.com');
+
+        expect((require config_path('mail.php'))['contact_to'])->toBe('owner@example.com');
+    } finally {
+        foreach ($previous as $key => [$env, $server, $process]) {
+            if ($env === null) {
+                unset($_ENV[$key]);
+            } else {
+                $_ENV[$key] = $env;
+            }
+
+            if ($server === null) {
+                unset($_SERVER[$key]);
+            } else {
+                $_SERVER[$key] = $server;
+            }
+
+            putenv($process === false ? $key : $key.'='.$process);
+        }
+    }
 });
